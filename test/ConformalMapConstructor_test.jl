@@ -1,8 +1,9 @@
 
 using IntegralConformalMap
-using Revise
+# using Revise
 using LinearAlgebra
 using CairoMakie
+using Makie
 using ComplexPlots
 using LinearOperators
 # using Krylov 
@@ -20,8 +21,6 @@ k = 5
 N = 100
 
 γ_disc = γ.(range(0,1,length=N+1)[1:end-1])
-
-plot( fft(γ_disc) .|> log10∘abs) 
 
 f, f′, f⁻¹ =  ConformalMapConstructor( γ_disc; L=1. , α = 2)
 

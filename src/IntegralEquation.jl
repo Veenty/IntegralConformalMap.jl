@@ -149,7 +149,7 @@ function C_operator!(Cf, X , f ,γ, γ′ , w)
         for i ∈ eachindex(γ )
             Δz = γ[i] - X[j] 
             if abs(Δz) ≈ 0
-                Int1 = f[j]
+                Int1 = f[i]
                 Int2 = 1
                 break
             end

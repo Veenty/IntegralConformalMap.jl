@@ -6,6 +6,24 @@ using FFTW
 export ConformalMapConstructor
 
 
+
+"""
+    ConformalMapConstructor(γ; L ,solvertype ,  rtol, atol  , α) -> (f!, f′!, f⁻¹!)
+
+Construct 3 functions that act on place, f conformally maps from the disk to the desired geometry
+
+# Arguments
+- `γ` : Point parametrized on equally space grid
+- `L` : length of the parametrization interval
+- `solvertype` : either `:gmres` or `:direct` to solve the integral equation
+- `rtol` : relative tolerance for the iterative solver
+- `atol` : absolute tolerance for the iterative solver
+- `α` : oversampling factor
+
+
+# Returns
+- f!, f′!, f⁻¹!
+"""
 function ConformalMapConstructor( γ; L=1. ,solvertype = :gmres ,  rtol = 1e-13, atol = 1e-13 , α = 5)
 
     γ′ = DerivativeFourier(γ, L )
